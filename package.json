@@ -22,7 +22,7 @@
   "scripts": {
     "dev": "vite --host",
     "screenshots": "vite --config vite.screenshots.config.ts --mode screenshots",
-    "build": "tsc -b tsconfig.app.json tsconfig.node.json && vite build",
+    "build": "tsc -b tsconfig.app.json tsconfig.node.json && vite build && node scripts/prepare-web-source-maps.mjs",
     "lint": "eslint .",
     "format": "prettier --write .",
     "preview": "vite preview",

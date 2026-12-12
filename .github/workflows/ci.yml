@@ -28,13 +28,20 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+      - name: Verify web source maps and matching archive
+        run: node scripts/verify-source-map-archive.mjs
       - name: Archive web source maps and matching bundles
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: source-maps-web-${{ github.sha }}
+          # dist carries the public, sanitized maps (no sourcesContent and no
+          # checkout/temp paths). source-map-archive/web carries the exact
+          # released JS bundles together with the complete build maps.
           path: |
             dist/**/*.js
             dist/**/*.map
+            source-map-archive/web/**/*.js
+            source-map-archive/web/**/*.map
           if-no-files-found: error
           retention-days: 90
 

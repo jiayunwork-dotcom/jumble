@@ -13,6 +13,9 @@ dist-electron
 dist-ssr
 dev-dist
 release
+# Full source-map archive staging produced by scripts/prepare-web-source-maps.mjs
+# (uploaded by the "Archive web source maps and matching bundles" CI step)
+source-map-archive
 flatpak/build-dir
 flatpak/.flatpak-builder
 flatpak/repo

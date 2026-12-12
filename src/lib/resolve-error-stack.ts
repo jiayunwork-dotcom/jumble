@@ -1,4 +1,5 @@
 import { originalPositionFor, TraceMap } from '@jridgewell/trace-mapping'
+import { isTemporaryGeneratedSource } from './source-map-release'
 
 // Chrome/Edge and Firefox/Safari both include URL:line:column, but wrap frames
 // differently. Replace only that location and keep the rest of the frame intact.
@@ -58,6 +59,10 @@ export async function resolveErrorStacks(stacks: string[]): Promise<string[]> {
             })
             if (original.source === null || original.line === null || original.column === null)
               return location
+            // Service-worker maps point at the workbox temporary generated
+            // file. Those frames keep the generated location from the stack;
+            // valid application frames in the same stack are still mapped.
+            if (isTemporaryGeneratedSource(original.source)) return location
             const name = original.name ? ` [${original.name}]` : ''
             return `${original.source}:${original.line}:${original.column + 1}${name}`
           } catch {
